@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Calendar, Users, Target, Phone, Mail, MapPin } from 'lucide-react';
+import './index.css';
+
+// --- Helper Components ---
 
 const AnimatedInView = ({ children, delay = 0, once = true }) => {
   const controls = useAnimation();
@@ -30,6 +33,8 @@ const AnimatedInView = ({ children, delay = 0, once = true }) => {
   );
 };
 
+// --- Section Components ---
+
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -48,7 +53,7 @@ const Header = () => {
 
     return () => {
         window.removeEventListener('scroll', handleScroll);
-        document.body.style.overflow = 'auto'; 
+        document.body.style.overflow = 'auto';
     };
   }, [scrolled, isMenuOpen]);
 
@@ -60,17 +65,17 @@ const Header = () => {
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || isMenuOpen ? 'bg-gray-900/80 backdrop-blur-sm shadow-lg' : 'bg-transparent'}`}>
-        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="text-2xl font-bold text-white tracking-wider">
-            Code<span className="text-blue-400">UnCode</span> <span className="text-gray-400 text-xl">2026</span>
+      <header className={`header ${scrolled || isMenuOpen ? 'scrolled' : ''}`}>
+        <div className="container header-content">
+          <div className="logo">
+            <span className="logo-primary">CodeUnCode</span> <span className="logo-secondary">2026</span>
           </div>
-          <nav className="hidden md:flex space-x-8">
+          <nav className="nav-desktop">
             {navLinks.map((link) => (
-              <a key={link} href={`#${link.toLowerCase()}`} className="text-gray-300 hover:text-blue-400 transition-colors duration-300">{link}</a>
+              <a key={link} href={`#${link.toLowerCase()}`}>{link}</a>
             ))}
           </nav>
-          <button onClick={toggleMenu} className="md:hidden text-white z-50">
+          <button onClick={toggleMenu} className="menu-button">
              {isMenuOpen ? (
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
              ) : (
@@ -84,14 +89,13 @@ const Header = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="md:hidden fixed inset-0 bg-gray-900 bg-opacity-95 flex flex-col items-center justify-center space-y-8 z-40"
+            className="nav-mobile"
         >
             {navLinks.map((link) => (
             <a
                 key={link}
                 href={`#${link.toLowerCase()}`}
-                onClick={toggleMenu} 
-                className="text-gray-300 hover:text-blue-400 transition-colors duration-300 text-3xl font-bold"
+                onClick={toggleMenu}
             >
                 {link}
             </a>
@@ -103,24 +107,23 @@ const Header = () => {
 }
 
 const HeroSection = () => (
-  <section className="min-h-screen bg-gray-900 text-white flex items-center justify-center relative overflow-hidden">
-    <div className="absolute inset-0 bg-grid-blue-400/[0.05]"></div>
-    <div className="absolute inset-0 bg-gradient-to-b from-gray-900 via-gray-900/80 to-gray-900"></div>
-    <div className="container mx-auto px-6 text-center z-10">
+  <section className="hero">
+    <div className="hero-bg-gradient"></div>
+    <div className="container hero-content">
       <AnimatedInView>
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-4">
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-teal-300">
+        <h1 className="hero-title">
+          <span className="hero-title-gradient">
             CodeUnCode 2026
           </span>
         </h1>
       </AnimatedInView>
       <AnimatedInView delay={0.2}>
-        <p className="text-lg md:text-xl lg:text-2xl text-gray-300 max-w-3xl mx-auto">
+        <p className="hero-subtitle">
           Where the world's brightest minds converge to decode the future of technology.
         </p>
       </AnimatedInView>
       <AnimatedInView delay={0.4}>
-        <a href="#details" className="mt-8 inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 duration-300 shadow-lg shadow-blue-500/20">
+        <a href="#details" className="hero-cta">
           Explore The Event
         </a>
       </AnimatedInView>
@@ -130,27 +133,27 @@ const HeroSection = () => (
 
 const EventDetailsSection = () => {
     const highlights = [
-        { icon: <Target className="w-8 h-8 text-blue-400" />, title: "Competitive Tracks", description: "From AI and Machine Learning to Blockchain and Quantum Computing, compete in diverse and challenging domains." },
-        { icon: <Users className="w-8 h-8 text-blue-400" />, title: "Expert Workshops", description: "Learn from industry pioneers and academic leaders in hands-on sessions designed to sharpen your skills." },
-        { icon: <Calendar className="w-8 h-8 text-blue-400" />, title: "Networking Hub", description: "Connect with fellow innovators, tech recruiters, and venture capitalists from around the globe." }
+        { icon: <Target size={32} />, title: "Competitive Tracks", description: "From AI and Machine Learning to Blockchain and Quantum Computing, compete in diverse and challenging domains." },
+        { icon: <Users size={32} />, title: "Expert Workshops", description: "Learn from industry pioneers and academic leaders in hands-on sessions designed to sharpen your skills." },
+        { icon: <Calendar size={32} />, title: "Networking Hub", description: "Connect with fellow innovators, tech recruiters, and venture capitalists from around the globe." }
     ];
 
     return (
-        <section id="details" className="py-20 bg-gray-900 text-white">
-            <div className="container mx-auto px-6">
+        <section id="details" className="section">
+            <div className="container">
                 <AnimatedInView>
-                    <h2 className="text-4xl font-bold text-center mb-4">The Epicenter of Innovation</h2>
-                    <p className="text-gray-400 text-center max-w-3xl mx-auto mb-12">
+                    <h2 className="section-title">The Epicenter of Innovation</h2>
+                    <p className="section-subtitle">
                         CodeUnCode is more than a hackathon; it's a 72-hour marathon of creation, collaboration, and breakthrough technology. We bring together developers, designers, and visionaries to tackle real-world problems and build the software of tomorrow.
                     </p>
                 </AnimatedInView>
-                <div className="grid md:grid-cols-3 gap-8">
+                <div className="details-grid">
                     {highlights.map((item, index) => (
                         <AnimatedInView key={item.title} delay={0.2 * (index + 1)}>
-                            <div className="bg-gray-800/50 p-8 rounded-xl border border-gray-700 hover:border-blue-500 hover:bg-gray-800 transition-all duration-300 h-full">
-                                <div className="mb-4">{item.icon}</div>
-                                <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
-                                <p className="text-gray-400">{item.description}</p>
+                            <div className="detail-card">
+                                <div className="detail-card-icon">{item.icon}</div>
+                                <h3 className="detail-card-title">{item.title}</h3>
+                                <p className="detail-card-description">{item.description}</p>
                             </div>
                         </AnimatedInView>
                     ))}
@@ -163,36 +166,32 @@ const EventDetailsSection = () => {
 
 const TimelineSection = () => {
     const timelineEvents = [
-        { date: "Oct 15, 2025", title: "Registration Opens", description: "Form your teams and sign up to secure your spot." },
-        { date: "Dec 01, 2025", title: "Registration Closes", description: "Final call for all participants and teams." },
-        { date: "Jan 10, 2026", title: "Online Preliminaries", description: "A 24-hour online coding challenge to shortlist the finalists." },
-        { date: "Feb 20, 2026", title: "Event Kick-off", description: "The main event begins. Welcome ceremony and theme announcement." },
-        { date: "Feb 23, 2026", title: "Final Presentations & Awards", description: "Teams present their projects to the judges, followed by the award ceremony." }
+        { date: "Oct 15, 2025", title: "Registration Opens", description: "Starts" },
+        { date: "Dec 01, 2025", title: "Registration Closes", description: "Close" },
+        { date: "Feb 16, 2026", title: "Prelims", description: "Prelims" },
+        { date: "Feb 19-21, 2026", title: "Regionals", description: "Regionals" },
+        { date: "Feb 23, 2026", title: "Finals", description: "Finals" }
     ];
 
     return (
-        <section id="timeline" className="py-20 bg-gray-900 text-white">
-            <div className="container mx-auto px-6">
+        <section id="timeline" className="section">
+            <div className="container">
                 <AnimatedInView>
-                    <h2 className="text-4xl font-bold text-center mb-12">Journey to 2026</h2>
+                    <h2 className="section-title">Journey to 2026</h2>
                 </AnimatedInView>
-                <div className="relative max-w-2xl mx-auto">
-                    
-                    <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-700 transform md:-translate-x-1/2"></div>
+                <div className="timeline-wrapper">
+                    <div className="timeline-line"></div>
                     {timelineEvents.map((event, index) => (
                         <AnimatedInView key={event.title}>
-                            <div className={`mb-8 flex justify-between items-center w-full ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                                
-                                <div className="hidden md:block w-5/12"></div>
-
-                                <div className="z-20 flex items-center bg-blue-500 shadow-xl w-8 h-8 rounded-full absolute left-4 -translate-x-1/2 md:static md:translate-x-0">
-                                    <h1 className="mx-auto font-semibold text-lg text-white">{index + 1}</h1>
+                            <div className={`timeline-item ${index % 2 !== 0 ? 'right' : ''}`}>
+                                <div className="timeline-spacer"></div>
+                                <div className="timeline-dot">
+                                    <h1>{index + 1}</h1>
                                 </div>
-
-                                <div className={`ml-10 md:ml-0 bg-gray-800/50 border border-gray-700 rounded-xl shadow-xl w-full md:w-5/12 px-6 py-4 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                                    <p className="text-sm text-blue-400">{event.date}</p>
-                                    <h3 className="mb-2 font-bold text-lg">{event.title}</h3>
-                                    <p className="text-sm leading-snug tracking-wide text-gray-400">{event.description}</p>
+                                <div className="timeline-content">
+                                    <p className="timeline-date">{event.date}</p>
+                                    <h3 className="timeline-title">{event.title}</h3>
+                                    <p className="timeline-description">{event.description}</p>
                                 </div>
                             </div>
                         </AnimatedInView>
@@ -214,17 +213,17 @@ const SponsorsSection = () => {
     ];
 
     return (
-        <section id="sponsors" className="py-20 bg-gray-900 text-white">
-            <div className="container mx-auto px-6">
+        <section id="sponsors" className="section">
+            <div className="container">
                 <AnimatedInView>
-                    <h2 className="text-4xl font-bold text-center mb-4">Powered By Giants</h2>
-                    <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12">We are proud to partner with industry leaders who share our passion for innovation.</p>
+                    <h2 className="section-title">Powered By Giants</h2>
+                    <p className="section-subtitle">We are proud to partner with industry leaders who share our passion for innovation.</p>
                 </AnimatedInView>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
+                <div className="sponsors-grid">
                     {sponsors.map((sponsor, index) => (
                         <AnimatedInView key={sponsor.name} delay={0.1 * index}>
-                            <div className="flex justify-center items-center p-4 bg-gray-800/50 rounded-lg grayscale hover:grayscale-0 transition-all duration-300">
-                                <img src={sponsor.logo} alt={sponsor.name} className="max-h-12" />
+                            <div className="sponsor-item">
+                                <img src={sponsor.logo} alt={sponsor.name} />
                             </div>
                         </AnimatedInView>
                     ))}
@@ -235,41 +234,41 @@ const SponsorsSection = () => {
 };
 
 const ContactSection = () => (
-    <section id="contact" className="py-20 bg-gray-900 text-white">
-        <div className="container mx-auto px-6">
+    <section id="contact" className="section">
+        <div className="container">
             <AnimatedInView>
-                <h2 className="text-4xl font-bold text-center mb-4">Get In Touch</h2>
-                <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12">Have questions or want to get involved? Reach out to our organizing team.</p>
+                <h2 className="section-title">Get In Touch</h2>
+                <p className="section-subtitle">Have questions or want to get involved? Reach out to our organizing team.</p>
             </AnimatedInView>
-            <div className="max-w-4xl mx-auto bg-gray-800/50 border border-gray-700 rounded-xl p-8 md:p-12">
-                <div className="grid md:grid-cols-2 gap-12">
+            <div className="contact-wrapper">
+                <div className="contact-grid">
                     <AnimatedInView>
                         <div>
-                            <h3 className="text-2xl font-bold mb-6">Contact Details</h3>
-                            <div className="space-y-4">
-                                <div className="flex items-center space-x-3">
-                                    <Mail className="w-5 h-5 text-blue-400" />
-                                    <span className="text-gray-300">contact@codeuncode.com</span>
+                            <h3 className="contact-details-title">Contact Details</h3>
+                            <div className="contact-info">
+                                <div className="contact-info-item">
+                                    <Mail width={20} height={20} />
+                                    <span>contact@codeuncode.com</span>
                                 </div>
-                                <div className="flex items-center space-x-3">
-                                    <Phone className="w-5 h-5 text-blue-400" />
-                                    <span className="text-gray-300">+91 xxxxx xxxxx</span>
+                                <div className="contact-info-item">
+                                    <Phone width={20} height={20} />
+                                    <span>+91 xxxxx xxxxx</span>
                                 </div>
-                                <div className="flex items-start space-x-3">
-                                    <MapPin className="w-5 h-5 text-blue-400 mt-1" />
-                                    <span className="text-gray-300">SVKM's D. J. Sanghvi College of Engineering, <br/> Vile Parle(W)</span>
+                                <div className="contact-info-item">
+                                    <MapPin width={20} height={20} />
+                                    <span>SVKM's D. J. Sanghvi College of Engineering, <br/> Vile Parle(W)</span>
                                 </div>
                             </div>
                         </div>
                     </AnimatedInView>
                     <AnimatedInView delay={0.2}>
                          <div>
-                            <h3 className="text-2xl font-bold mb-6">Send a Message</h3>
-                            <form className="space-y-4">
-                                <input type="text" placeholder="Your Name" className="w-full p-3 bg-gray-700 rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                                <input type="email" placeholder="Your Email" className="w-full p-3 bg-gray-700 rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                                <textarea placeholder="Your Message" rows="4" className="w-full p-3 bg-gray-700 rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                                <button type="submit" className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-md transition-colors duration-300">
+                            <h3 className="contact-form-title">Send a Message</h3>
+                            <form className="contact-form">
+                                <input type="text" placeholder="Your Name" />
+                                <input type="email" placeholder="Your Email" />
+                                <textarea placeholder="Your Message" rows="4"></textarea>
+                                <button type="submit">
                                     Submit
                                 </button>
                             </form>
@@ -283,16 +282,17 @@ const ContactSection = () => (
 
 
 const Footer = () => (
-    <footer className="bg-gray-900 border-t border-gray-800 py-8 text-center text-gray-500">
-        <div className="container mx-auto px-6">
+    <footer className="footer">
+        <div className="container">
             <p>&copy; 2026 CodeUnCode. All rights reserved. Let's build the future, one line at a time.</p>
         </div>
     </footer>
 );
 
+// --- Main App Component ---
 export default function App() {
   return (
-    <div className="bg-gray-900">
+    <>
       <Header />
       <main>
         <HeroSection />
@@ -302,7 +302,7 @@ export default function App() {
         <ContactSection />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
 
