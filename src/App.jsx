@@ -4,8 +4,6 @@ import { useInView } from 'react-intersection-observer';
 import { Calendar, Users, Target, Phone, Mail, MapPin } from 'lucide-react';
 import './index.css';
 
-// --- Helper Components ---
-
 const AnimatedInView = ({ children, delay = 0, once = true }) => {
   const controls = useAnimation();
   const [ref, inView] = useInView({ triggerOnce: once });
@@ -32,8 +30,6 @@ const AnimatedInView = ({ children, delay = 0, once = true }) => {
     </motion.div>
   );
 };
-
-// --- Section Components ---
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -204,12 +200,12 @@ const TimelineSection = () => {
 
 const SponsorsSection = () => {
     const sponsors = [
-        { name: "QuantumLeap", logo: "https://placehold.co/200x100/1E293B/FFFFFF?text=QuantumLeap" },
-        { name: "NexusAI", logo: "https://placehold.co/200x100/1E293B/FFFFFF?text=NexusAI" },
-        { name: "CyberSecure", logo: "https://placehold.co/200x100/1E293B/FFFFFF?text=CyberSecure" },
-        { name: "DevFlow", logo: "https://placehold.co/200x100/1E293B/FFFFFF?text=DevFlow" },
-        { name: "InnovateIO", logo: "https://placehold.co/200x100/1E293B/FFFFFF?text=InnovateIO" },
-        { name: "CloudSphere", logo: "https://placehold.co/200x100/1E293B/FFFFFF?text=CloudSphere" }
+        { name: "Sponsor1", logo: "#" },
+        { name: "Sponsor2", logo: "#" },
+        { name: "Sponsor3", logo: "#" },
+        { name: "Sponsor4", logo: "#" },
+        { name: "Sponsor5", logo: "#" },
+        { name: "Sponsor6", logo: "#" }
     ];
 
     return (
